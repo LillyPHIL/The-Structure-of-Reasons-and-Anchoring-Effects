@@ -22,7 +22,7 @@ perform_single_interaction <- function( pop, interactionsLog, intNR, nrSim, grou
     # Check if both can communicate
     if (producer$canCommunicate == TRUE && perceiver$canCommunicate == TRUE) {
       # Both can communicate, proceed with interaction
-      pt <- produce_token(producer, params)
+      pt <- produce_token(producer, intNR, params)
       pop <-perceive_token( pop, perceiver, pt, interactionsLog,intNR, nrSim, params)
      # break  # Exit the repeat loop
     } else {
