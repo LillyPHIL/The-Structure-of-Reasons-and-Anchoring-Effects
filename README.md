@@ -16,9 +16,15 @@ install.packages("BiocManager")
 BiocManager::install("Biobase")
 BiocManager::install("NMF")
 ```
-Then download the XYZ folder, e.g. `R_code_main_model` 
 
+# Load the model
+The folder R_code_main_model contains the R package, including the model functions (R/), package metadata (DESCRIPTION), and namespace declarations (NAMESPACE).
 
+To load the model, download or clone this repository, set your working directory to the repository's root directory, and run:
+`devtools::load_all("R_code_main_model")`
+If sucessful, you should see `Loading soundChangeR` in your R console.
 
 
 ## Parameter Description
+
+
