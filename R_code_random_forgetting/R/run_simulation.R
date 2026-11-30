@@ -79,7 +79,8 @@ run_simulation <- function(speaker = NULL,
                            notes = "",
                            forced_interval = c(0,0), 
                           forced_token_type = "") {
-  
+
+
   params <- base::as.list(base::environment())
   base::dir.create(params[["rootLogDir"]], showWarnings = FALSE, recursive = TRUE)
   create_simulation_register(params[["rootLogDir"]])
@@ -122,7 +123,17 @@ run_simulation <- function(speaker = NULL,
         
         readr::write_csv(input.df, file.path(params[["logDir"]], "input.csv"))
         
-        input.df <- load_input_data(params[["logDir"]], params)
+        input.df <- withCallingHandlers(
+        load_input_data(params[["logDir"]], params),
+      warning = function(w) {
+        if (grepl(
+      "Unknown or uninitialised column: `P[12]`",
+          conditionMessage(w)
+        )) {
+        invokeRestart("muffleWarning")
+      }
+    }
+      )
         
         pop <- create_population(input.df = input.df, params = params)
         save_population(pop, extraCols = list(snapshot = 0), logDir = params[["logDir"]])
