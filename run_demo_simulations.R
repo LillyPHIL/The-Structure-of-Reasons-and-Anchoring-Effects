@@ -30,7 +30,7 @@ run_simulation(
   nrOfSnapshots = 300,
   interactionsPerSnapshot = 1, 
   GMMproduction = FALSE, 
-  forced_interval = c(20, 30), 
+  forced_interval = c(0, 0), 
   forced_token_type = "pro", 
   rootLogDir = "add here your path"
   
