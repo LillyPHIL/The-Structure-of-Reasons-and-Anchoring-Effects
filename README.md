@@ -54,12 +54,10 @@ The population consists of two equally sized subgroups. Agents in one subgroup i
 
 | Parameter | Demo value | Description |
 |---|---|---|
-| `forced_interval` | `c(20, 30)` | Communication steps during which the polarity of shared reasons is controlled. Both endpoints are included. |
+| `forced_interval` | `c(0,0)` | Communication steps during which the polarity of shared reasons is controlled. Both endpoints are included.|
 | `forced_token_type` | `"pro"` | Polarity of the reasons shared during the specified interval. Set to `"pro"` or `"contra"`. |
 
-During the intervention, the randomly selected reason is shared unchanged if it has the specified polarity. Otherwise, its vector is multiplied by −1, reversing its polarity.
-
-For simulations without an anchoring intervention, set `forced_interval = c(0, 0)` and `forced_token_type = ""`.
+During the intervention, the randomly selected reason is shared unchanged if it has the specified polarity. Otherwise, its vector is multiplied by −1, reversing its polarity. For simulations without an anchoring intervention, set `forced_interval = c(0, 0)` and `forced_token_type = ""`.
 
 ### Simulation Settings
 
@@ -86,6 +84,5 @@ The following parameters specify the column names of the automatically generated
 
 ### Inherited Parameters
 
-The remaining parameters are inherited from the original `soundChangeR` implementation. They relate to population bootstrapping, memory expansion, phonological classification, resampling, and Gaussian mixture modelling. These parameters should be retained at the settings specified in `run_demo_simulations.R` when reproducing the present model.
-
+The remaining parameters are inherited from the original soundChangeR implementation. They relate to population bootstrapping, memory expansion, classification, resampling, and Gaussian mixture modelling. These parameters should be retained at the settings specified in run_demo_simulations.R when reproducing the present model. However, some of these parameters may offer interesting avenues for further model extensions, for instance, by allowing for changes in agents' memory capacities or the generation of new reasons during communication.
 
