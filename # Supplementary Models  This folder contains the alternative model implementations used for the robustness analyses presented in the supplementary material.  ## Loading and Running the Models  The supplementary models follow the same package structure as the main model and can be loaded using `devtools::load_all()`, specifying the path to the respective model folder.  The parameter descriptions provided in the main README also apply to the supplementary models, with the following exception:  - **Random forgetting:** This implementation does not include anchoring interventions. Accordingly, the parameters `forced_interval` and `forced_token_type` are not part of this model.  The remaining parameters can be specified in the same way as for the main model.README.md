@@ -10,6 +10,6 @@ The parameter descriptions provided in the main README also apply to the supplem
 
 - **Random forgetting:** This implementation does not include anchoring interventions. Accordingly, the parameters `forced_interval` and `forced_token_type` are not part of this model.
   
--  **Strength-based sharing:** This implementation includes the additional parameter `sharing_thr`, which specifies the threshold for reason sharing. 
+-  **Strength-based sharing:** This implementation includes the additional parameter `sharing_thr` (default: `0`). A reason is eligible for sharing only if the absolute mean of its vector components exceeds this threshold. Higher values restrict sharing to reasons with a stronger overall polarity.
 
 The remaining parameters can be specified in the same way as for the main model.
