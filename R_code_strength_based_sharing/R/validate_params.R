@@ -135,7 +135,9 @@ validate_params <- function(params) {
   
   params[["featureExtractionMethod"]] <- "identity"
   params[["nrOfInteractions"]] <- params[["nrOfSnapshots"]] * params[["interactionsPerSnapshot"]]
-  params[["packageVersion"]] <- base::as.character(utils::packageVersion("soundChangeR"))
+  params[["packageVersion"]] <- base::as.character(
+  utils::packageVersion("VectorABM")
+)
 
   return(base::list(params = params, runSimulation = runSimulation))
 }
