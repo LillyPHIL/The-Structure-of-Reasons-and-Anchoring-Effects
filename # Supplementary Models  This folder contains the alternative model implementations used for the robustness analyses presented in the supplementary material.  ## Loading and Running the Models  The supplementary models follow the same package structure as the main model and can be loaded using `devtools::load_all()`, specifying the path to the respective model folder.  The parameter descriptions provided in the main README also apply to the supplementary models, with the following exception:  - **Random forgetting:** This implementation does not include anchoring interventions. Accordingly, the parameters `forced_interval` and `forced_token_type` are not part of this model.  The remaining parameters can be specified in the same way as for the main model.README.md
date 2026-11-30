@@ -9,5 +9,7 @@ The supplementary models follow the same package structure as the main model and
 The parameter descriptions provided in the main README also apply to the supplementary models, with the following exception:
 
 - **Random forgetting:** This implementation does not include anchoring interventions. Accordingly, the parameters `forced_interval` and `forced_token_type` are not part of this model.
+- 
+-  **Strength-based sharing:** This implementation includes the additional parameter `sharing_thr`, which specifies the threshold for reason sharing. 
 
 The remaining parameters can be specified in the same way as for the main model.
