@@ -97,7 +97,17 @@ run_simulation <- function(speaker = NULL,
       base::dir.create( params[["logDir"]], showWarnings = FALSE, recursive = TRUE)
       input.df <- generate_data ( params[["logDir"]] , params)
       write_csv(input.df, base::file.path(params[["logDir"]] , "input.csv"))
-      input.df <- load_input_data(params[["logDir"]], params)
+        input.df <- withCallingHandlers(
+        load_input_data(params[["logDir"]], params),
+      warning = function(w) {
+        if (grepl(
+      "Unknown or uninitialised column: `P[12]`",
+          conditionMessage(w)
+        )) {
+        invokeRestart("muffleWarning")
+      }
+    }
+      )
       pop <- create_population(input.df = input.df, params = params)
       save_population(pop, extraCols = base::list(snapshot = 0), logDir = params[["logDir"]])
       if (params[["nrOfInteractions"]] > 0) {
