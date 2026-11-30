@@ -82,6 +82,19 @@ run_simulation <- function(speaker = NULL,
 
 
   params <- base::as.list(base::environment())
+  
+  suppress_P_warnings <- function(w) {
+  if (grepl(
+      "Unknown or uninitialised column: `P[12]`",
+      conditionMessage(w)
+    )) {
+      invokeRestart("muffleWarning")
+    }
+  }
+  
+  withCallingHandlers({
+
+
   base::dir.create(params[["rootLogDir"]], showWarnings = FALSE, recursive = TRUE)
   create_simulation_register(params[["rootLogDir"]])
 
@@ -97,17 +110,8 @@ run_simulation <- function(speaker = NULL,
       base::dir.create( params[["logDir"]], showWarnings = FALSE, recursive = TRUE)
       input.df <- generate_data ( params[["logDir"]] , params)
       write_csv(input.df, base::file.path(params[["logDir"]] , "input.csv"))
-        input.df <- withCallingHandlers(
-        load_input_data(params[["logDir"]], params),
-      warning = function(w) {
-        if (grepl(
-      "Unknown or uninitialised column: `P[12]`",
-          conditionMessage(w)
-        )) {
-        invokeRestart("muffleWarning")
-      }
-    }
-      )
+      input.df <- load_input_data(params[["logDir"]], params)
+
       pop <- create_population(input.df = input.df, params = params)
       save_population(pop, extraCols = base::list(snapshot = 0), logDir = params[["logDir"]])
       if (params[["nrOfInteractions"]] > 0) {
@@ -124,7 +128,8 @@ run_simulation <- function(speaker = NULL,
       run_seeds <- sample.int(1e9, params[["runs"]])
       parallel::clusterExport(cl, c("run_seeds", "params", "logDir"), envir = environment())
       
-      parallel::parLapply(cl, seq_len(params[["runs"]]), function(abmName) {
+     parallel::parLapply(cl, seq_len(params[["runs"]]), function(abmName) {
+     withCallingHandlers({
         set.seed(run_seeds[[abmName]])
         params[["logDir"]] <- file.path(logDir, abmName)
         dir.create(params[["logDir"]], showWarnings = FALSE, recursive = TRUE)
@@ -132,19 +137,7 @@ run_simulation <- function(speaker = NULL,
         input.df <- generate_data(params[["logDir"]], params)
         
         readr::write_csv(input.df, file.path(params[["logDir"]], "input.csv"))
-        
-        input.df <- withCallingHandlers(
-        load_input_data(params[["logDir"]], params),
-      warning = function(w) {
-        if (grepl(
-      "Unknown or uninitialised column: `P[12]`",
-          conditionMessage(w)
-        )) {
-        invokeRestart("muffleWarning")
-      }
-    }
-      )
-        
+        input.df <- load_input_data(params[["logDir"]], params)
         pop <- create_population(input.df = input.df, params = params)
         save_population(pop, extraCols = list(snapshot = 0), logDir = params[["logDir"]])
         
@@ -152,10 +145,14 @@ run_simulation <- function(speaker = NULL,
           perform_interactions(pop, params[["logDir"]], params)
         }
         
-        invisible(NULL)
-      })
+          invisible(NULL)
+
+      }, warning = suppress_P_warnings)
+
+    })
+
+    parallel::stopCluster(cl)
       
-      parallel::stopCluster(cl)   # <-- important
       
     }  # <-- THIS closes the else-branch for runs > 1
     
@@ -164,4 +161,7 @@ run_simulation <- function(speaker = NULL,
   } else {
     stop("Oops, something went wrong! Please check the log.txt file in the simulation directory.")
   }
+    }, warning = suppress_P_warnings)
+
+}
 }
