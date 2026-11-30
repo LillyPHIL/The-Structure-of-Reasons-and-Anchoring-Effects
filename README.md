@@ -4,8 +4,10 @@ Code and supplementary material for "The Structure of Reasons and Anchoring Effe
 The implementation of the present model partly builds on code from the soundChangeR project, on whose model development I also worked (see https://github.com/IPS-LMU/soundChangeR)
 
 ## Structur
-- the main-branch the model and its "running skript" considered in the main text
-- the branch supp
+- the main-branch the folder with the code of the model considered in the main text, a "running skript", and the "supplementary material" document that accompines the main paper
+- the branch supplementary material contains 2 further folders for the models to conduct the further simulations considered in the supplementary material;
+- a detailed parameter description 
+
 ## Installation
 
 ## Parameter Description
